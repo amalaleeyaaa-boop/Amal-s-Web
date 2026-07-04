@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">		
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+ 	<style>
+body, html {
+  height: 100%;
+  color: black;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.w3-wide {letter-spacing: 10px;}
+.w3-hover-opacity {cursor: pointer;}
+#myNavbar {
+    background-color: white;
+}
+body{background-image: url("backgroundtools.jpg");}
+
+	</style>   
+	<script>
+        function calculateBMI() {
+
+            let weight = parseFloat(document.getElementById("weight").value);
+            let height = parseFloat(document.getElementById("height").value);
+
+            if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+                alert("Please enter valid weight and height.");
+                return;
+            }
+            height = height / 100;
+
+            let bmi = weight / (height * height);
+            let category;
+            if (bmi < 18.5) {
+                category = "Underweight";
+            }
+            else if (bmi < 25) {
+                category = "Normal Weight";
+            }
+            else if (bmi < 30) {
+                category = "Overweight";
+            }
+            else {
+                category = "Obese";
+            }
+            document.getElementById("bmi").value = bmi.toFixed(2);
+            document.getElementById("category").value = category;
+        }
+    </script>
+
+</head>
+
+<body>
+	<div class="w3-top">
+  <div class="w3-bar" id="myNavbar">
+    <a class="w3-bar-item w3-button w3-hover-black w3-hide-medium w3-hide-large w3-right" href="javascript:void(0);" onclick="toggleFunction()" title="Toggle Navigation Menu">
+      <i class="fa fa-bars"></i>
+    </a>
+    <a href="index.html" class="w3-bar-item w3-button">ABOUT ME</a>
+	
+    <div class="w3-dropdown-hover w3-hide-small">
+		<button class="w3-button">
+			<i class="fa fa-user"></i> TOOLS
+		</button>
+		<div class="w3-dropdown-content w3-bar-block w3-card-4">
+			<a href="simpleCalc.html" class="w3-bar-item w3-button">Calculator </a>
+			<a href="bmi.html" class="w3-bar-item w3-button">BMI Calculator</a>
+			<a href="incomeTax.html" class="w3-bar-item w3-button">Income Tax</a>
+			<a href="converter.html" class="w3-bar-item w3-button">Unit Converter</a>
+		</div>
+	</div>
+	
+    <a href="index.html#cv" class="w3-bar-item w3-button w3-hide-small"><i class="fa fa-th"></i>CV</a>
+  </div>
+  
+<div class="w3-container w3-padding-32">
+	<br><br>
+    <div class="w3-card-4 w3-white w3-padding w3-round-large" style="max-width:500px; margin:auto;">
+        <div class="w3-container w3-grey">
+			<h2>BMI Calculator</h2>
+		</div>
+		
+    <label><b>Enter Weight (kg)</b></label>
+    <input class="w3-input w3-border" type="number" id="weight">
+	
+    <label><b>Enter Height (cm)</b></label>
+    <input class="w3-input w3-border" type="number" id="height">
+	<br>
+
+    <button class="w3-button w3-grey w3-block" onclick="calculateBMI()">Calculate</button>
+
+    <label><b>BMI</b></label>
+    <input class="w3-input w3-border" type="text" id="bmi" readonly>
+
+    <label><b>Category</b></label>
+    <input class="w3-input w3-border" type="text" id="category" readonly>
+   </div>
+
+</div>
+</body>
+</html>

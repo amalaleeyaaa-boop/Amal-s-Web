@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+		<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <script>
+        function add() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+
+            document.getElementById("result").value = num1 + num2;
+        }
+
+        function subtract() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+
+            document.getElementById("result").value = num1 - num2;
+        }
+
+        function multiply() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+
+            document.getElementById("result").value = num1 * num2;
+			document.getElementById("result").innerHTML=
+			"Addition to " + num1 + "and " + num2 + " is " + result.toFixed(2);
+        }
+
+        function divide() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+
+            if (num2 == 0) {
+                document.getElementById("result").value = "Cannot divide by zero";
+            } else {
+                document.getElementById("result").value = num1 / num2;
+            }
+        }
+
+        function clearData() {
+            document.getElementById("num1").value = "";
+            document.getElementById("num2").value = "";
+            document.getElementById("result").value = "";
+        }
+    </script>
+<style>
+body, html {
+  height: 100%;
+  color: black;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.w3-wide {letter-spacing: 10px;}
+.w3-hover-opacity {cursor: pointer;}
+#myNavbar {
+    background-color: white;
+}
+body{background-image: url("backgroundtools.jpg");}
+
+</style>
+</head>
+
+<body>
+<div class="w3-top">
+  <div class="w3-bar" id="myNavbar">
+    <a class="w3-bar-item w3-button w3-hover-black w3-hide-medium w3-hide-large w3-right" href="javascript:void(0);" onclick="toggleFunction()" title="Toggle Navigation Menu">
+      <i class="fa fa-bars"></i>
+    </a>
+    <a href="index.html" class="w3-bar-item w3-button">ABOUT ME</a>
+	
+    <div class="w3-dropdown-hover w3-hide-small">
+		<button class="w3-button">
+			<i class="fa fa-user"></i> TOOLS
+		</button>
+		<div class="w3-dropdown-content w3-bar-block w3-card-4">
+			<a href="simpleCalc.html" class="w3-bar-item w3-button">Calculator </a>
+			<a href="bmi.html" class="w3-bar-item w3-button">BMI Calculator</a>
+			<a href="incomeTax.html" class="w3-bar-item w3-button">Income Tax</a>
+			<a href="converter.html" class="w3-bar-item w3-button">Unit Converter</a>
+		</div>
+	</div>
+	
+    <a href="index.html#cv" class="w3-bar-item w3-button w3-hide-small"><i class="fa fa-th"></i>CV</a>
+  </div>
+</div>
+
+<div class="w3-container w3-padding-32">
+	<br><br>
+    <div class="w3-card-4 w3-white w3-padding w3-round-large" style="max-width:500px; margin:auto;">
+        <div class="w3-container w3-olive">
+			<h2>Simple Calculator</h2>
+		</div>
+
+    <label>First Number:</label>
+    <input class="w3-input w3-border" type="text" id="num1">
+    <br>
+
+    <label>Second Number:</label>
+    <input class="w3-input w3-border" type="text" id="num2">
+    <br>
+	
+	<label><b>Operations</b></label>
+	    <button class="w3-button w3-grey w3-block"
+                onclick="add()">Addition
+        </button>
+		<button class="w3-button w3-olive w3-block"
+                onclick="subtract()">Substraction
+        </button>
+		<button class="w3-button w3-grey w3-block"
+                onclick="multiply()">Multiplication
+        </button>
+		<button class="w3-button w3-olive w3-block"
+                onclick="divide()">Division
+        </button>
+		<button class="w3-button w3-grey w3-block"
+                onclick="clearData()">Clear
+        </button>
+	<br>
+	
+    <label>Result:</label>
+    <input class="w3-input w3-border" type="text" id="result" readonly>
+   </div>
+
+</div>
+
+
+</body>
+</html>
